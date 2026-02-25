@@ -1,0 +1,151 @@
+{
+    "name": "nest-bp",
+    "version": "2.0.0",
+    "description": "NestJs plug-n-play backend framework",
+    "author": "Manas Aggrawal",
+    "private": true,
+    "scripts": {
+        "prebuild": "rimraf dist",
+        "container:init": "docker compose up",
+        "container:run": "docker exec -it nest-bp /bin/sh",
+        "container:run:bash": "docker exec -it nest-bp /bin/bash",
+        "container:rebuild": "docker compose down && docker image rm nest-bp && docker compose up",
+        "container:db:init": "docker exec -it nest-bp npm run db:init",
+        "db:init": "npm run migrate && npm run seed",
+        "seed": "ts-node prisma/scripts/seed.ts",
+        "migrate": "npx prisma migrate deploy",
+        "migrate:new": "npx prisma migrate dev",
+        "postinstall": "npx prisma generate",
+        "build": "nest build",
+        "start": "nest start",
+        "start:dev": "nest start --watch",
+        "start:debug": "nest start --debug --watch",
+        "start:prod": "node dist/main",
+        "format": "npx @biomejs/biome format --write",
+        "lint": "npx @biomejs/biome lint",
+        "lint:fix": "npx @biomejs/biome lint --write",
+        "check:fix": "npx @biomejs/biome check --write",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:cov": "jest --coverage",
+        "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+        "test:e2e": "jest --config ./test/jest-e2e.json"
+    },
+    "dependencies": {
+        "@biomejs/biome": "^2.3.5",
+        "@nestjs/axios": "^4.0.1",
+        "@nestjs/bull": "^11.0.4",
+        "@nestjs/common": "^11.1.9",
+        "@nestjs/core": "^11.1.9",
+        "@nestjs/jwt": "^11.0.1",
+        "@nestjs/passport": "^11.0.5",
+        "@nestjs/platform-express": "^11.1.9",
+        "@nestjs/swagger": "^11.2.1",
+        "@nestjs/terminus": "^11.0.0",
+        "@opentelemetry/api": "^1.4.1",
+        "@prisma/adapter-pg": "^7.4.1",
+        "@prisma/config": "^7.4.0",
+        "@types/bcryptjs": "^2.4.2",
+        "axios": "^1.3.3",
+        "bcryptjs": "^2.4.3",
+        "bull": "^4.16.5",
+        "class-transformer": "^0.5.1",
+        "class-validator": "^0.14.0",
+        "dotenv": "^16.0.3",
+        "joi": "^18.0.2",
+        "nest-winston": "^1.10.2",
+        "nestjs-zod": "^5.0.1",
+        "passport": "^0.7.0",
+        "passport-custom": "^1.1.1",
+        "passport-jwt": "^4.0.1",
+        "passport-local": "^1.0.0",
+        "pg": "^8.18.0",
+        "reflect-metadata": "^0.2.2",
+        "rimraf": "^6.1.2",
+        "rxjs": "^7.8.2",
+        "validate-branch-name": "^1.3.0",
+        "winston": "^3.19.0",
+        "zod": "^4.3.6"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^20.4.1",
+        "@commitlint/config-conventional": "^20.4.1",
+        "@nestjs/cli": "^11.0.10",
+        "@nestjs/schematics": "^11.0.9",
+        "@nestjs/testing": "^11.1.9",
+        "@prisma/client": "^7.4.0",
+        "@types/express": "^4.17.13",
+        "@types/jest": "30.0.0",
+        "@types/node": "^25.2.3",
+        "@types/supertest": "^2.0.11",
+        "@typescript-eslint/eslint-plugin": "^8.55.0",
+        "@typescript-eslint/parser": "^8.55.0",
+        "commitlint": "^20.4.1",
+        "eslint": "^9.39.2",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-prettier": "^5.5.5",
+        "husky": "^9.1.7",
+        "jest": "30.2.0",
+        "prettier": "3.8.1",
+        "prisma": "^7.4.0",
+        "source-map-support": "^0.5.20",
+        "supertest": "^7.2.2",
+        "ts-jest": "29.4.6",
+        "ts-loader": "^9.2.3",
+        "ts-node": "^10.9.2",
+        "tsconfig-paths": "4.1.0",
+        "typescript": "^5.9.3"
+    },
+    "jest": {
+        "moduleFileExtensions": [
+            "js",
+            "json",
+            "ts"
+        ],
+        "rootDir": "src",
+        "testRegex": ".*\\.spec\\.ts$",
+        "transform": {
+            "^.+\\.(t|j)s$": "ts-jest"
+        },
+        "setupFiles": [
+            "<rootDir>/../test/jest.setup.ts"
+        ],
+        "collectCoverageFrom": [
+            "**/*.(t|j)s",
+            "!**/*.module.ts",
+            "!**/*.swagger.ts",
+            "!**/*.entity.ts",
+            "!**/*.interface.ts",
+            "!**/*.dto.ts",
+            "!**/*.schema.ts",
+            "!**/*.d.ts"
+        ],
+        "coverageDirectory": "../coverage",
+        "coverageThreshold": {
+            "global": {
+                "branches": 80,
+                "functions": 80,
+                "lines": 80,
+                "statements": 80
+            }
+        },
+        "testEnvironment": "node",
+        "moduleNameMapper": {
+            "^@src/(.*)$": "<rootDir>/$1",
+            "^@auth/(.*)$": "<rootDir>/auth/$1",
+            "^@configs/(.*)$": "<rootDir>/configs/$1",
+            "^@middleware/(.*)$": "<rootDir>/middleware/$1",
+            "^@user/(.*)$": "<rootDir>/user/$1"
+        }
+    },
+    "pnpm": {
+        "onlyBuiltDependencies": [
+            "@nestjs/core",
+            "@prisma/client",
+            "@prisma/engines",
+            "@scarf/scarf",
+            "prisma",
+            "unrs-resolver"
+        ]
+    }
+}

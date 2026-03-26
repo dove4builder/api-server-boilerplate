@@ -14,14 +14,16 @@ import { UserModule } from './user/user.module';
 @Module({
 	// 组合业务模块与基础设施模块
 	imports: [
-		AuthModule,
+		// core module
 		PrismaModule,
+		// base module
+		AuthModule,
 		HealthModule,
-		CrudSampleModule,
-		TenantModule,
 		PermissionModule,
 		QueueModule,
 		UserModule,
+		CrudSampleModule,
+		TenantModule,
 	],
 	// 注册全局 Provider
 	providers: [

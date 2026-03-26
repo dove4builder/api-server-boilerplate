@@ -2,23 +2,26 @@ FROM node:lts
 
 WORKDIR /src
 
+# Install pnpm
+RUN npm install -g pnpm
+
 # Copy package files
-COPY package*.json ./
+COPY package*.json pnpm-lock.yaml .npmrc ./
 
 # Install dependencies
-RUN npm ci --silent
+RUN pnpm install --frozen-lockfile
 
 # Copy everything else
 COPY . .
 
 # Generate Prisma Client
-RUN npx prisma generate
+RUN pnpm exec prisma generate
 
 # Build
-RUN npm run build
+RUN pnpm run build
 
 # Expose port
 EXPOSE 3000
 
 # Start
-CMD ["npm", "run", "start:dev"]
+CMD ["pnpm", "run", "start:dev"]
